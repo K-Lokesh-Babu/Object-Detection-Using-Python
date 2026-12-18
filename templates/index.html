@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Object Detection</title>
+    <style>
+        /* Additional styles for video feed */
+        #videoFeed {
+            border: 5px solid #000; /* Default border */
+            transition: border-color 0.3s; /* Smooth transition for border color */
+        }
+    </style>
+</head>
+<body>
+    <h2>Object Detection</h2>
+    <img src="{{ url_for('video_feed') }}" id="videoFeed" style="width: 640px; height: 480px;" />
+    
+    <script>
+        // Store user credentials in local storage
+        function storeCredentials(username, password) {
+            localStorage.setItem('username', username);
+            localStorage.setItem('password', password);
+        }
+
+        // Example usage (you can call this function after successful login/signup)
+        // storeCredentials('exampleUser ', 'examplePassword');
+
+        // Voice over functionality
+        function speak(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Example usage
+        // speak("Object detection is active.");
+    </script>
+</body>
+</html>
